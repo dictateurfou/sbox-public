@@ -363,11 +363,6 @@ public partial class SceneNetworkSystem : GameNetworkSystem
 		var loadedMsg = new SceneLoadedMsg { SceneId = msg.SceneId, Id = msg.Id };
 		connection.SendMessage( loadedMsg, NetFlags.Reliable );
 
-		if ( IsCurrent() && Application.IsEditor )
-		{
-			IToolsDll.Current?.SetPlaying();
-		}
-
 		if ( IsCurrent() )
 			LoadingScreen.IsVisible = false;
 	}
@@ -872,8 +867,10 @@ public partial class SceneNetworkSystem : GameNetworkSystem
 			scene.RunEvent<ISceneStartup>( x => x.OnClientInitialize() );
 		}
 
-		if ( isCurrent() )
-			Game.IsPlaying = true;
+		if ( isCurrent() ){
+      Game.IsPlaying = true;
+      IToolsDll.Current?.PlayAsClient();
+    }
 	}
 
 	private static void ReadGameObjectSystems( Scene scene, SnapshotMsg msg )
